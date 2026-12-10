@@ -6,9 +6,10 @@ MarieTeam est une compagnie de transport maritime qui dessert les îles du litto
 
 ## Équipe
 
-| Membre | 
+| Membre | Rôle |
 |---|---|
-| Oumaima Saoui | 
+
+| Oumaima  | 
 | Adel | 
 
 ## Contenu du sujet
@@ -60,7 +61,7 @@ marieteam/
 - [x] Contraintes strictes : clés étrangères, `CHECK` (distance > 0, ports différents, dates cohérentes, quantités > 0)
 - [x] Spécialisation voyageur / fret sans possibilité d'incohérence
 - [x] Vue `v_places_restantes` (places restantes par catégorie et par traversée)
-- [x] Jeu d'essai avec traversées générées de décembre 2026 à septembre 2027
+- [x] Jeu d'essai avec traversées générées de décembre 2026 à septembre 2027 (près de 18 000 traversées)
 
 ### Application web
 - [x] Consultation des liaisons par secteur (liste liée destination → liaison)
@@ -79,8 +80,8 @@ marieteam/
 ### 1. Priorité : compléter la RP1 (web)
 - [ ] **Fidélisation** : 25 points de bonus si la réservation est faite au moins 2 mois avant la traversée (trigger à l'insertion), ristourne de 25 % sur la réservation suivante à partir de 100 points. Ajouter la colonne `points` au client et le montant de la réduction à la réservation.
 - [ ] **Récapitulatif de réservation** comme en annexe 1D : numéro, détail, montant de la réduction, montant total
-- [ ] **Statistiques du gestionnaire** sur une période : chiffre d'affaires, nombre de passagers, passagers par catégorie
-- [ ] **Places disponibles des catégories B et C** dans la liste des traversées (aujourd'hui seule la catégorie A est affichée)
+- [x] **Statistiques du gestionnaire** (`admin/stats.php`) sur une période : chiffre d'affaires, nombre de passagers, passagers par catégorie et par type
+- [x] **Places disponibles des catégories A, B et C** dans la liste des traversées (annexe 1C)
 - [ ] **jQuery / Ajax**, champs auto-complétés et DatePicker
 - [ ] **Architecture MVC**
 - [ ] **Référencement** (balises meta, titres, URL)
@@ -88,7 +89,7 @@ marieteam/
 - [ ] Tests multi-navigateurs et sur mobile
 
 ### 2. Base de données
-- [ ] Aligner le jeu d'essai sur les annexes (bateaux Kor' Ant, Ar Solen, Al'xi, Luce isle, Maëllys ; ports et secteurs complets ; type C3 Camion) et l'étoffer
+- [x] Jeu d'essai aligné sur les annexes (bateaux Kor' Ant, Ar Solen, Al'xi, Luce isle, Maëllys ; 10 secteurs, 22 ports, 26 liaisons ; type C3 Camion ; tarifs exacts des liaisons 15 et 19 ; 24 clients et près de 2 000 réservations de démonstration)
 - [ ] Déplacer `longueur` et `largeur` dans la table `bateau` (classe mère) et ajouter l'image du bateau voyageur
 - [ ] Ajouter les tables nécessaires à la RP3 (capitaines, observations par traversée)
 - [ ] Procédures stockées et triggers (PL/SQL)
@@ -129,4 +130,4 @@ marieteam/
 
 ## Identifiants de test
 
-Le compte gestionnaire est créé par `creer_admin.php`. Changer immédiatement le mot de passe par défaut et ne jamais le publier en production.
+Les 24 clients de démonstration ont tous le mot de passe `Client123!` (à ne pas utiliser en production). Le compte gestionnaire est créé par `creer_admin.php`. Changer immédiatement le mot de passe par défaut et ne jamais le publier en production.
