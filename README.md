@@ -6,11 +6,10 @@ MarieTeam est une compagnie de transport maritime qui dessert les îles du litto
 
 ## Équipe
 
-| Membre | Rôle |
+| Membre | 
 |---|---|
-| Ismail | _à compléter_ |
-| Oumaima Saoui | _à compléter_ |
-| Adel | _à compléter_ (un des trois est chef de projet) |
+| Oumaima Saoui | 
+| Adel | 
 
 ## Contenu du sujet
 
