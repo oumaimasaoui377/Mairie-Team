@@ -1,270 +1,133 @@
-# MarieTeam
+# MarieTeam – Portail de réservation de traversées maritimes
 
-**Système de réservation de traversées marieteam vers les îles du littoral français**
+Projet d'AP 3-4 – BTS SIO option SLAM (2SLAM), Lycée Gaston Berger, année 2026-2027.
 
-![Statut](https://img.shields.io/badge/statut-en%20cours-yellow) ![Projet](https://img.shields.io/badge/projet-scolaire-blue) ![Durée](https://img.shields.io/badge/durée-3%20semaines-lightgrey)
+MarieTeam est une compagnie de transport maritime qui dessert les îles du littoral atlantique (Belle-Île-en-Mer, Groix, Ouessant, Houat, etc.). Ce dépôt contient le travail réalisé pour la société de services VDEV.
 
-> MarieTeam est une plateforme (fictive) de réservation en ligne de traversées vers Belle-Île-en-Mer, Ouessant, l'île de Groix, etc. Le client recherche une liaison, consulte les horaires et les places restantes, puis réserve pour des passagers et des véhicules.
+## Équipe
 
-![Maquette de la page d'accueil](docs/images/maquette-accueil.png)
-
----
-
-##  Sommaire
-
-1. [Contexte et objectifs](#-contexte-et-objectifs)
-2. [Fonctionnalités](#-fonctionnalités)
-3. [Analyse : cas d'utilisation](#-analyse--cas-dutilisation)
-4. [Modélisation des données](#-modélisation-des-données)
-5. [Charte graphique](#-charte-graphique)
-6. [Maquettes](#-maquettes)
-7. [Technologies utilisées](#-technologies-utilisées)
-8. [Planning et organisation](#-planning-et-organisation)
-9. [Installation](#-installation)
-10. [Équipe](#-équipe)
-
----
-
-##  Contexte et objectifs
-
-**Contexte :** MarieTeam est une compagnie maritime fictive qui relie le continent aux îles du littoral français. Elle souhaite proposer un site web simple pour consulter les traversées et réserver en ligne, sans passer par le guichet ou le téléphone.
-
-**Besoins :**
-- **Client :** rechercher une traversée (destination, liaison, date), consulter horaires et places restantes, réserver pour des passagers et des véhicules, retrouver ses réservations, découvrir les destinations, consulter le club fidélité.
-- **Agent de la compagnie :** gérer les traversées et les disponibilités.
-
-**Contraintes :**
-- projet réalisé en équipe, en temps limité (3 semaines) ;
-- charte graphique cohérente sur toutes les pages ;
-- choix technologiques justifiés ;
-- travail collaboratif via GitHub ;
-- présentation orale devant un jury.
-
----
-
-## Fonctionnalités
-
-###  Client
--  Rechercher une traversée (destination, liaison, date)
--  Consulter les horaires et les disponibilités (passagers, véhicules)
--  Sélectionner un départ
--  Réserver une traversée (saisie des infos passager, confirmation, montant total, numéro de réservation)
--  Consulter ses réservations
--  Découvrir les destinations (Belle-Île, Ouessant, Groix…)
--  Consulter le club fidélité
-
-###  Agent de la compagnie
--  Gérer les traversées (horaires, navire, liaison)
--  Gérer les disponibilités (passagers, véhicules légers, véhicules lourds)
-
----
-
-##  Analyse : cas d'utilisation
-
-Deux acteurs : le **Client** et l'**Agent compagnie**.
-
-![Diagramme de cas d'utilisation](docs/images/cas-utilisation.png)
-
-| Cas d'utilisation | Acteur | Description |
-|---|---|---|
-| Rechercher une traversée | Client | Choix d'une destination, d'une liaison et d'une date |
-| Consulter horaires / disponibilités | Client | Liste des départs avec horaires, navire et places restantes |
-| Sélectionner un départ | Client | Choix d'un créneau précis |
-| Réserver une traversée | Client | Initie la réservation du départ sélectionné |
-| Saisir les infos passager | Client | Nom, ville, nombre d'adultes et d'enfants *(inclus dans « Réserver »)* |
-| Confirmer la réservation | Client | Validation, calcul du montant, numéro de réservation *(inclus dans « Réserver »)* |
-| Consulter mes réservations | Client | Liste des réservations existantes |
-| Découvrir une destination | Client | Fiches des îles desservies |
-| Consulter le club fidélité | Client | Points de fidélité et avantages |
-| Gérer les traversées | Agent | Création, modification, suppression |
-| Gérer les disponibilités | Agent | Mise à jour des places par traversée |
-
----
-
-##  Modélisation des données
-
-### Dictionnaire de données (résumé)
-
-7 entités :
-
-| Entité | Champs principaux |
+| Membre | Rôle |
 |---|---|
-| **CLIENT** | `id_client`, `nom`, `ville`, `email` (unique), `telephone` |
-| **RESERVATION** | `num_reservation`, `date_reservation`, `nb_adultes`, `nb_enfants`, `montant_total`, `statut`, `#id_client`, `#num_traversee` |
-| **TRAVERSEE** | `num_traversee`, `date_traversee`, `heure_depart`, `places_passagers_dispo`, `places_vehicules_legers_dispo` (≤ 2 m), `places_vehicules_lourds_dispo` (> 2 m), `#id_navire`, `#id_liaison` |
-| **NAVIRE** | `id_navire`, `nom_navire`, `capacite_passagers`, `capacite_veh_legers`, `capacite_veh_lourds` |
-| **LIAISON** | `id_liaison`, `libelle_liaison`, `#id_port_depart`, `#id_port_arrivee`, `#id_ile` |
-| **PORT** | `id_port`, `nom_port` |
-| **ILE** | `id_ile`, `nom_ile`, `description` |
+| Ismail | _à compléter_ |
+| Oumaima Saoui | _à compléter_ |
+| Adel | _à compléter_ (un des trois est chef de projet) |
 
-Le statut d'une réservation peut être : *en attente*, *confirmée* ou *annulée*.
+## Contenu du sujet
 
-### MCD (Merise)
+| Réalisation | Description | État |
+|---|---|---|
+| RP1 | Application web (client léger) : liaisons, tarifs, horaires, réservation, fidélisation, espace gestionnaire | En cours |
+| RP2 | Client lourd (technologies objet) : édition de la brochure `BateauVoyageur.pdf` | À faire |
+| RP3 | Application mobile native pour les capitaines (saisie hors ligne + synchronisation) | À faire |
+| Transversale | Gestion des incidents avec GLPI | À faire |
 
-![MCD](docs/images/mcd.png)
+## Technologies
 
-**Règles de gestion :**
-- Un client effectue une ou plusieurs réservations ; une réservation est effectuée par un seul client.
-- Une réservation concerne une seule traversée ; une traversée peut avoir plusieurs réservations.
-- Une traversée est assurée par un seul navire ; un navire peut assurer plusieurs traversées.
-- Une traversée correspond à une seule liaison ; une liaison peut donner lieu à plusieurs traversées.
-- Une liaison part d'un seul port et arrive à un seul port ; un port peut être départ ou arrivée de plusieurs liaisons.
-- Une liaison dessert une seule île ; une île peut être desservie par plusieurs liaisons.
+- PHP (PDO) et JavaScript natif
+- MySQL / MariaDB (script `marieteam.sql`)
+- HTML / CSS responsive (`style.css`)
 
-### MLD
+## Installation
 
-![MLD](docs/images/mld.png)
+1. Installer un serveur local avec PHP et MySQL (WAMP, XAMPP, Laragon…).
+2. Copier le dossier `marieteam/` dans le dossier web du serveur.
+3. Importer `marieteam.sql` dans MySQL. Le script crée la base `marieteam`, les tables, le jeu d'essai et la vue `v_places_restantes`.
+4. Vérifier la connexion dans `inc.php` (hôte `localhost`, base `marieteam`, utilisateur `root` sans mot de passe par défaut).
+5. Ouvrir `creer_admin.php` dans le navigateur (accès local uniquement) pour créer le compte gestionnaire, puis **supprimer ce fichier**.
+6. Ouvrir `index.php`.
 
-Les clés primaires sont soulignées, les clés étrangères sont précédées de `#`.
+## Structure du projet
 
-```text
-CLIENT      (id_client, nom, ville, email, telephone)
-NAVIRE      (id_navire, nom_navire, capacite_passagers, capacite_veh_legers, capacite_veh_lourds)
-PORT        (id_port, nom_port)
-ILE         (id_ile, nom_ile, description)
-LIAISON     (id_liaison, libelle_liaison, #id_port_depart, #id_port_arrivee, #id_ile)
-TRAVERSEE   (num_traversee, date_traversee, heure_depart, places_passagers_dispo,
-             places_vehicules_legers_dispo, places_vehicules_lourds_dispo, #id_navire, #id_liaison)
-RESERVATION (num_reservation, date_reservation, nb_adultes, nb_enfants, montant_total,
-             statut, #id_client, #num_traversee)
+```
+marieteam/
+├── index.php             Accueil + recherche (destination → liaison → date)
+├── traversees.php        Départs d'une liaison pour une date + tarifs
+├── horaires.php          Tous les départs d'une journée
+├── flotte.php            Bateaux voyageurs (capacités, équipements) et fret
+├── reserver.php          Réservation (contrôle des places, transaction avec verrou)
+├── mes_reservations.php  Réservations du client connecté
+├── auth.php              Inscription / connexion / déconnexion
+├── creer_admin.php       Création du compte gestionnaire (à supprimer ensuite)
+├── inc.php               Connexion PDO, fonctions communes, en-tête/pied de page
+├── style.css             Styles (responsive)
+├── marieteam.sql         Création de la base + jeu d'essai
+└── admin/                Espace gestionnaire (tableau de bord + CRUD sur toutes les tables)
 ```
 
----
+## Ce qui est déjà fait
 
-##  Charte graphique
+### Base de données
+- [x] Modèle relationnel issu du MCD : secteurs, ports, liaisons, périodes, catégories, types, tarifs, bateaux (voyageur / fret), équipements, capacités, clients, traversées, réservations
+- [x] Contraintes strictes : clés étrangères, `CHECK` (distance > 0, ports différents, dates cohérentes, quantités > 0)
+- [x] Spécialisation voyageur / fret sans possibilité d'incohérence
+- [x] Vue `v_places_restantes` (places restantes par catégorie et par traversée)
+- [x] Jeu d'essai avec traversées générées de décembre 2026 à septembre 2027
 
-### Palette
+### Application web
+- [x] Consultation des liaisons par secteur (liste liée destination → liaison)
+- [x] Consultation des horaires et des places disponibles
+- [x] Consultation des tarifs selon la période
+- [x] Page « Notre flotte » (dimensions, vitesse, capacités, équipements)
+- [x] Réservation en ligne avec calcul du total en direct
+- [x] Protection contre la sur-réservation (transaction + verrou `FOR UPDATE`)
+- [x] Inscription et connexion (mots de passe hashés, régénération de l'ID de session)
+- [x] Espace « Mes réservations »
+- [x] Espace gestionnaire protégé (rôle `admin`), ajout / modification / suppression des liaisons et des autres données, jeton CSRF
+- [x] Affichage adapté aux mobiles
 
-| Rôle | Couleur | Code | Usage |
-|---|---|---|---|
-| Primaire | Bleu océan / pétrole | `#006A9B` | Logo, bouton « Rechercher », liens |
-| Profondeur | Bleu marine foncé | `#022B45` | Carte « Votre sélection », pied de page, titres |
-| Fonds | Bleu glacé / bleu clair | `#F0F9FB` · `#DDF1F7` | Fond de page, bandeaux |
-| Action | Corail | `#E8664A` | Bouton « Réserver ce départ » |
-| Promo | Jaune soleil | `#FFCE5C` | Carte « Club fidélité » |
-| Statuts | Vert, orange, rouge pastel | - | Disponibilité des places (disponibles, limitées, complet) |
+## Ce qu'il reste à faire
 
-### Typographie
-- **Titres, heures, marque :** serif à fort contraste (type Fraunces / DM Serif Display)
-- **Texte, tableaux, boutons :** sans-serif géométrique sobre
-- **Surtitres :** petites capitales espacées en bleu primaire
+### 1. Priorité : compléter la RP1 (web)
+- [ ] **Fidélisation** : 25 points de bonus si la réservation est faite au moins 2 mois avant la traversée (trigger à l'insertion), ristourne de 25 % sur la réservation suivante à partir de 100 points. Ajouter la colonne `points` au client et le montant de la réduction à la réservation.
+- [ ] **Récapitulatif de réservation** comme en annexe 1D : numéro, détail, montant de la réduction, montant total
+- [ ] **Statistiques du gestionnaire** sur une période : chiffre d'affaires, nombre de passagers, passagers par catégorie
+- [ ] **Places disponibles des catégories B et C** dans la liste des traversées (aujourd'hui seule la catégorie A est affichée)
+- [ ] **jQuery / Ajax**, champs auto-complétés et DatePicker
+- [ ] **Architecture MVC**
+- [ ] **Référencement** (balises meta, titres, URL)
+- [ ] **Sécurité** : utilisateur SQL dédié (plus de `root`), CSRF sur connexion et réservation, limitation des tentatives de connexion, cookies de session sécurisés, HTTPS
+- [ ] Tests multi-navigateurs et sur mobile
 
-### Logo
-Carré bleu primaire arrondi avec une ancre blanche, « MarieTeam » en serif gras et « COMPAGNIE ATLANTIQUE » en petites capitales.
+### 2. Base de données
+- [ ] Aligner le jeu d'essai sur les annexes (bateaux Kor' Ant, Ar Solen, Al'xi, Luce isle, Maëllys ; ports et secteurs complets ; type C3 Camion) et l'étoffer
+- [ ] Déplacer `longueur` et `largeur` dans la table `bateau` (classe mère) et ajouter l'image du bateau voyageur
+- [ ] Ajouter les tables nécessaires à la RP3 (capitaines, observations par traversée)
+- [ ] Procédures stockées et triggers (PL/SQL)
+- [ ] Version **PostgreSQL** sur Ubuntu Server virtualisé en plus de MySQL sous Windows
+- [ ] Dictionnaire de données, MCD (extensions Merise 2), MLD
 
-### Composants et style
-- Cartes blanches, ombres douces, angles légèrement arrondis (4 à 8 px)
-- Formulaire de recherche chevauchant le bas du hero
-- Tableau d'horaires aéré, ligne sélectionnée surlignée en bleu clair
-- Pastilles colorées pour les places passagers et véhicules
-- Boutons principaux pleins, boutons secondaires en contour
-- Contenu centré (~1000 px), beaucoup d'espace blanc, ton chaleureux et voyageur
+### 3. RP2 – Client lourd
+- [ ] Classes métier `Bateau`, `BateauVoyageur`, `BateauFret`, `Equipement`
+- [ ] Classes techniques `Passerelle`, `JeuEnregistrement`, `PDF`
+- [ ] Procédure `BrochurePDF` générant `BateauVoyageur.pdf`
+- [ ] Interfaces graphiques pour modifier et ajouter les informations de la brochure
+- [ ] Documentation JavaDoc (ou équivalent) au format HTML, gestion fine des erreurs, tests unitaires
+- [ ] Respect des règles de nommage (Pascal pour les classes, Camel pour méthodes et variables)
 
----
+### 4. RP3 – Application mobile native
+- [ ] Choix et justification du smartphone
+- [ ] Base SQLite locale (schéma + code de sauvegarde) : état de la mer, commentaire, durée du retard
+- [ ] Synchronisation avec la base du serveur
+- [ ] Consultation de la base serveur depuis le smartphone
 
-##  Maquettes
+### 5. Gestion des incidents (GLPI)
+- [ ] Installation et paramétrage : une entité par client, utilisateur limité à ses tickets, responsable client limité à son entité, développeurs VDEV sur toutes les entités, vue globale par application
+- [ ] Jeu de tests validant chaque règle
 
-Pages principales : accueil avec formulaire de recherche, tableau des horaires avec bloc « Votre sélection », club fidélité, espace gestionnaire.
+### 6. Documents et organisation
+- [ ] Pour chaque réalisation : diagramme et description des cas d'utilisation, maquettes IHM, choix d'architecture, rapport de tests, code commenté
+- [ ] Diagramme de classes UML (RP2), charte graphique et règle de nommage (RP1)
+- [ ] Planning de projet sur logiciel et suivi d'avancement
+- [ ] Veille technologique et étude d'une technologie par membre
+- [ ] Gestion du patrimoine informatique (outil de gestion de configurations, évaluation de l'investissement)
+- [ ] Portefeuille de compétences (E4, E5, E6)
 
-![Page d'accueil](docs/images/maquette-accueil.png)
+## Règles de travail
 
-<!-- TODO : ajouter les captures du tableau des horaires, du club fidélité et de l'espace gestionnaire -->
+- Une branche par fonctionnalité, fusion par *pull request* relue par un autre membre.
+- Chaque technologie doit être maîtrisée par les trois membres (l'épreuve E5 peut porter sur le travail d'un autre).
+- Les spécifications doivent rester à jour : l'épreuve E6 modifie une situation réalisée en AP.
 
----
+## Identifiants de test
 
-## 🛠️ Technologies utilisées
-
-| Technologie | Utilisation dans le projet |
-|---|---|
-| **Astro** | Structure et développement des pages du site |
-| **Tailwind CSS** | Mise en forme et responsive design |
-| **JavaScript** | Interactions côté client, contrôle des formulaires |
-| **PHP** | Traitement des formulaires, communication avec la base de données |
-| **C# / ASP.NET MVC** | Développement de l'application web, architecture MVC |
-| **MySQL / PostgreSQL** | Gestion et stockage des données |
-| **SQL** | Création et interrogation de la base de données |
-| **Visual Studio** | Environnement de développement |
-| **GitHub** | Gestion de projet en groupe |
-| **Navigateur web** | Tests de l'application |
-| **Lucid.app** | Diagrammes (cas d'utilisation, MCD, MLD) |
-
----
-
-##  Planning et organisation
-
-Travail réparti sur 3 semaines.
-
-### Semaine 1 : Analyse et design
-| Tâche | Responsable | Statut |
-|---|---|---|
-| Dépôt GitHub + planning | Les 2 | ✅ Fait |
-| Déclaration textuelle | Oumaima | ✅ Fait |
-| Diagramme de cas d'utilisation | Oumaima | ✅ Fait |
-| MCD | Adel | ✅ Fait |
-| Dictionnaire de données | Adel | ✅ Fait |
-| MLD | Adel | ✅ Fait |
-| Charte graphique + maquettes | Oumaima | ✅ Fait |
-
-### Semaine 2 : Développement du site
-| Tâche | Responsable | Statut |
-|---|---|---|
-| Arborescence + structure commune (en-tête, menu, pied de page) | Oumaima | ✅ Fait |
-| Page d'accueil (bannière, slogan, formulaire de recherche) | Adel | ✅ Fait |
-| Tableau des horaires + bloc « Votre sélection » + bouton Réserver | Oumaima | ✅ Fait |
-| Espace gestionnaire (connexion + consultation) | Oumaima | ✅ Fait |
-| Club fidélité + « Les îles vous attendent » + appel à l'action + pied de page | Adel | ✅ Fait |
-
-### Semaine 3 : Documentation et finalisation
-| Tâche | Responsable | Statut |
-|---|---|---|
-| Support de présentation + charte graphique à jour | Adel | ✅ Fait |
-| Choix technologiques + plan du site | Les 2 | ✅ Fait |
-| Corrections + dernier push GitHub | Oumaima | ✅ Fait |
-| Répétition n°1 chronométrée (présentation + démo) | Les 2 | ✅ Fait |
-| Répétition n°2 + préparation des questions du jury | Les 2 | ✅ Fait |
-
-### Outils collaboratifs
-- **GitHub :** dépôt commun, historique des commits, partage du code et des documents
-- **Lucid.app :** diagramme de cas d'utilisation, MCD et MLD
-
----
-
-##  Installation
-
-> ⚠️ Section à compléter selon la stack finale retenue (Astro, PHP ou ASP.NET MVC, base MySQL ou PostgreSQL).
-
-```bash
-# 1. Cloner le dépôt
-git clone https://github.com/<utilisateur>/<depot>.git
-cd <depot>
-
-# 2. Installer les dépendances
-# ...
-
-# 3. Créer la base de données (scripts SQL)
-# ...
-
-# 4. Lancer le projet
-# ...
-```
-
----
-
-##  Équipe
-
-| Nom | Rôle |
-|---|---|
-| **Oumaima** | Analyse, design, développement |
-| **Adel** | Modélisation des données, développement |
-
----
-
-<p align="center">Projet réalisé dans un cadre pédagogique · MarieTeam est une compagnie fictive ⚓</p>
-
-[Exemplaires de sites pour se baser en développement sur ](https://mairie-team.lovable.app/)
-
-##  Documents
-
--  [Présentation PowerPoint](docs/MarieTeam-dossierd'analyse.pptx)
--  [Dossier d'analyse (Word)](docs/MarieTeam_Analyse_corrige(1).docx)
-
+Le compte gestionnaire est créé par `creer_admin.php`. Changer immédiatement le mot de passe par défaut et ne jamais le publier en production.
