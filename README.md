@@ -146,15 +146,15 @@ Les 24 clients de démonstration ont tous le mot de passe `Client123!` (à ne pa
 
 ### 2. Correctifs de l'analyse
 
-![MCD corrigé](docs/screens/mcd-corrige.png)
-![Diagramme des cas d'utilisation](docs/screens/cas-utilisation.png)
-![Maquettes IHM](docs/screens/maquettes.png)
+![MCD corrigé](docs/screen/mcd-corrige.png)
+![Diagramme des cas d'utilisation](docs/screen/cas-utilisation.png)
+![Maquettes IHM](docs/screen/maquettes.png)
 
 ### 3. Base de données
 
 #### 3.1 Structure
-![MLD / schéma relationnel](docs/screens/mld.png)
-![Structure des tables sous phpMyAdmin](docs/screens/structure-tables.png)
+![MLD / schéma relationnel](docs/screen/mld.png)
+![Structure des tables sous phpMyAdmin](docs/screen/structure-tables.png)
 
 #### 3.2 Jeu d'essai
 ![Contenu de la table traversée](docs/screens/jeu-essai-traversee.png)
