@@ -78,7 +78,7 @@ marieteam/
 ## Ce qu'il reste à faire
 
 ### 1. Priorité : compléter la RP1 (web)
-- [ ] **Fidélisation** : 25 points de bonus si la réservation est faite au moins 2 mois avant la traversée (trigger à l'insertion), ristourne de 25 % sur la réservation suivante à partir de 100 points. Ajouter la colonne `points` au client et le montant de la réduction à la réservation.
+- [x] **Fidélisation** : 25 points de bonus si la réservation est faite au moins 2 mois avant la traversée (trigger à l'insertion), ristourne de 25 % sur la réservation suivante à partir de 100 points. Ajouter la colonne `points` au client et le montant de la réduction à la réservation.
 - [ ] **Récapitulatif de réservation** comme en annexe 1D : numéro, détail, montant de la réduction, montant total
 - [x] **Statistiques du gestionnaire** (`admin/stats.php`) sur une période : chiffre d'affaires, nombre de passagers, passagers par catégorie et par type
 - [x] **Places disponibles des catégories A, B et C** dans la liste des traversées (annexe 1C)
