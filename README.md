@@ -131,3 +131,74 @@ marieteam/
 ## Identifiants de test
 
 Les 24 clients de démonstration ont tous le mot de passe `Client123!` (à ne pas utiliser en production). Le compte gestionnaire est créé par `creer_admin.php`. Changer immédiatement le mot de passe par défaut et ne jamais le publier en production.
+
+## Support pour l'oral de passage
+
+### 1. Répartition des tâches
+
+| Membre | Tâches réalisées | Réalisations concernées |
+|---|---|---|
+| Oumaima | … | RP1 / RP2 / … |
+| Adel | … | RP1 / RP3 / … |
+
+![Planning / tableau de répartition](docs/screens/repartition-taches.png)
+*Capture du planning ou du tableau de bord du projet (GitHub Projects, Trello…).*
+
+### 2. Correctifs de l'analyse
+
+![MCD corrigé](docs/screens/mcd-corrige.png)
+![Diagramme des cas d'utilisation](docs/screens/cas-utilisation.png)
+![Maquettes IHM](docs/screens/maquettes.png)
+
+### 3. Base de données
+
+#### 3.1 Structure
+![MLD / schéma relationnel](docs/screens/mld.png)
+![Structure des tables sous phpMyAdmin](docs/screens/structure-tables.png)
+
+#### 3.2 Jeu d'essai
+![Contenu de la table traversée](docs/screens/jeu-essai-traversee.png)
+![Contenu de la table réservation](docs/screens/jeu-essai-reservation.png)
+
+#### 3.3 Requêtes de vérification de la cohérence des données
+```sql
+-- Exemple : réservations dépassant la capacité d'une traversée
+SELECT ... ;
+```
+![Résultat de la requête de cohérence](docs/screens/requete-coherence-1.png)
+
+```sql
+-- Exemple : liaisons dont les deux ports sont identiques (doit renvoyer 0 ligne)
+SELECT ... ;
+```
+![Résultat de la requête de cohérence](docs/screens/requete-coherence-2.png)
+
+#### 3.4 Triggers
+```sql
+-- Trigger de fidélisation (+25 points si réservation ≥ 2 mois avant la traversée)
+CREATE TRIGGER ... ;
+```
+![Test du trigger : avant](docs/screens/trigger-avant.png)
+![Test du trigger : après](docs/screens/trigger-apres.png)
+
+### 4. Développement
+
+#### 4.1 Premiers résultats
+![Page d'accueil et recherche](docs/screens/accueil.png)
+![Liste des traversées avec places A, B, C](docs/screens/traversees.png)
+![Réservation](docs/screens/reservation.png)
+![Espace gestionnaire et statistiques](docs/screens/admin-stats.png)
+
+#### 4.2 Outils utilisés
+
+| Outil | Usage |
+|---|---|
+| PHP (PDO) / JavaScript | Développement de l'application web |
+| MySQL / MariaDB | Base de données |
+| Git / GitHub | Versionnage et travail collaboratif |
+| … | … |
+
+#### 4.3 Environnement collaboratif
+![Branches et pull requests](docs/screens/github-pr.png)
+![Historique des commits](docs/screens/github-commits.png)
+![Tableau de suivi (issues / projet)](docs/screens/github-projet.png)
